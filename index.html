@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="/manifest.json">
+    <title>TechWave - Công Nghệ Xanh</title>
+    <style>
+        :root {
+            --primary-start: #001f5c;
+            --primary-end: #1b73ff;
+            --accent: #5ef0ff;
+            --text-light: #f5fbff;
+            --text-muted: rgba(245, 251, 255, 0.7);
+            --card-bg: rgba(8, 20, 60, 0.75);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Inter", "Segoe UI", sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary-start), var(--primary-end));
+            color: var(--text-light);
+            min-height: 100vh;
+            line-height: 1.7;
+        }
+
+        .glow {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(94, 240, 255, 0.2), transparent 45%),
+                radial-gradient(circle at 80% 0%, rgba(255, 255, 255, 0.12), transparent 50%),
+                radial-gradient(circle at 50% 80%, rgba(4, 13, 45, 0.8), transparent 60%);
+            filter: blur(25px);
+            z-index: 0;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+            background: rgba(2, 9, 34, 0.65);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 24px;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent), #1b73ff);
+            display: grid;
+            place-items: center;
+            color: #021432;
+            font-size: 20px;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding-bottom: 6px;
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            height: 2px;
+            width: 100%;
+            background: var(--accent);
+            border-radius: 999px;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        nav a:hover::after,
+        nav a:focus-visible::after {
+            transform: scaleX(1);
+        }
+
+        main {
+            position: relative;
+            z-index: 1;
+        }
+
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 24px;
+        }
+
+        #home {
+            min-height: 90vh;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(2.5rem, 5vw, 3.8rem);
+            margin-bottom: 20px;
+        }
+
+        .hero-text p {
+            color: var(--text-muted);
+            max-width: 520px;
+            margin-bottom: 30px;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 999px;
+            padding: 14px 28px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1b73ff, var(--accent));
+            color: #021432;
+            box-shadow: 0 15px 30px rgba(27, 115, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-light);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .hero-banner {
+            position: relative;
+            background: rgba(2, 9, 34, 0.75);
+            border-radius: 32px;
+            padding: 40px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.35);
+            overflow: hidden;
+        }
+
+        .hero-banner::before,
+        .hero-banner::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.6;
+        }
+
+        .hero-banner::before {
+            width: 220px;
+            height: 220px;
+            background: rgba(94, 240, 255, 0.4);
+            top: -40px;
+            right: -60px;
+        }
+
+        .hero-banner::after {
+            width: 180px;
+            height: 180px;
+            background: rgba(27, 115, 255, 0.35);
+            bottom: -60px;
+            left: -40px;
+        }
+
+        .banner-grid {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            gap: 18px;
+        }
+
+        .banner-card {
+            background: rgba(11, 29, 78, 0.8);
+            padding: 18px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .banner-card span {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: rgba(94, 240, 255, 0.2);
+            display: grid;
+            place-items: center;
+            font-size: 22px;
+            color: var(--accent);
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 16px;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 50px;
+            max-width: 720px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 28px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 28px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+            transition: transform 0.35s ease, border 0.35s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(94, 240, 255, 0.5);
+        }
+
+        .card h3 {
+            margin-bottom: 14px;
+        }
+
+        #info .info-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 32px;
+        }
+
+        .info-card {
+            background: rgba(2, 9, 34, 0.75);
+            padding: 32px;
+            border-radius: 26px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-card::after {
+            content: "";
+            position: absolute;
+            inset: -30px;
+            opacity: 0.08;
+            background: conic-gradient(from 90deg, transparent, #5ef0ff, transparent);
+            animation: rotate 8s linear infinite;
+        }
+
+        .info-card h3 {
+            margin-bottom: 12px;
+        }
+
+        .info-card p {
+            color: var(--text-muted);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 24px 60px;
+            color: var(--text-muted);
+        }
+
+        @keyframes rotate {
+            to {
+                transform: rotate(1turn);
+            }
+        }
+
+        @media (max-width: 1024px) {
+            section {
+                padding: 80px 20px;
+            }
+
+            header {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 16px;
+            }
+
+            nav ul {
+                width: 100%;
+                justify-content: space-between;
+                gap: 16px;
+            }
+
+            #home {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .hero-banner {
+                padding: 28px;
+            }
+
+            .banner-card {
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 540px) {
+            body {
+                line-height: 1.6;
+            }
+
+            header {
+                border-bottom: none;
+            }
+
+            .logo {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .hero-text h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-banner {
+                border-radius: 22px;
+            }
+
+            .banner-card {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .cta-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .grid,
+            #info .info-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="glow" aria-hidden="true"></div>
+    <header>
+        <div class="nav">
+            <div class="logo">
+                <div class="logo-icon">T</div>
+                TechWave
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Service</a></li>
+                    <li><a href="#info">Infor</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="home">
+            <div class="hero-text">
+                <p class="eyebrow">Khởi tạo tương lai công nghệ số</p>
+                <h1>Xanh hoá trải nghiệm công nghệ của doanh nghiệp bạn</h1>
+                <p>
+                    Chúng tôi kết hợp AI, nền tảng đám mây và thiết kế trải nghiệm hiện đại
+                    để xây dựng hệ sinh thái số bền vững, tối ưu hoá chi phí vận hành và tạo ra giá trị bứt phá.
+                </p>
+                <div class="cta-group">
+                    <button class="btn btn-primary">Khám phá giải pháp</button>
+                    <button class="btn btn-secondary">Nhận tư vấn miễn phí</button>
+                </div>
+            </div>
+
+            <div class="hero-banner" aria-label="Bảng thông tin công nghệ">
+                <div class="banner-grid">
+                    <div class="banner-card">
+                        <span>⚡</span>
+                        <div>
+                            <h3>Cloud Native</h3>
+                            <p>Triển khai hạ tầng đa đám mây với độ tin cậy 99.98%.</p>
+                        </div>
+                    </div>
+                    <div class="banner-card">
+                        <span>🧠</span>
+                        <div>
+                            <h3>AI Insight</h3>
+                            <p>Phân tích dữ liệu thời gian thực giúp quyết định nhanh gọn.</p>
+                        </div>
+                    </div>
+                    <div class="banner-card">
+                        <span>🔐</span>
+                        <div>
+                            <h3>Zero Trust</h3>
+                            <p>Bảo mật chuẩn quốc tế, đảm bảo dữ liệu luôn an toàn.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services">
+            <h2 class="section-title">Dịch vụ chiến lược</h2>
+            <p class="section-subtitle">
+                Bộ giải pháp thiết kế dành riêng cho doanh nghiệp đang chuyển đổi số,
+                bảo đảm hiệu suất, sự linh hoạt và khả năng mở rộng trong tương lai.
+            </p>
+            <div class="grid">
+                <article class="card">
+                    <h3>Kiến trúc Cloud</h3>
+                    <p>Lập kế hoạch, xây dựng và vận hành hệ thống cloud-native tích hợp DevSecOps.</p>
+                </article>
+                <article class="card">
+                    <h3>Nền tảng AI</h3>
+                    <p>Tích hợp mô hình học sâu, tự động hoá quy trình và trải nghiệm khách hàng cá nhân hoá.</p>
+                </article>
+                <article class="card">
+                    <h3>IOT Xanh</h3>
+                    <p>Giám sát năng lượng thông minh, phân tích dữ liệu thiết bị để tối ưu tiêu thụ.</p>
+                </article>
+                <article class="card">
+                    <h3>UX Lab</h3>
+                    <p>Nghiên cứu người dùng, thử nghiệm nhanh và thiết kế giao diện cao cấp.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="info">
+            <h2 class="section-title">Thông tin &amp; ảnh hưởng</h2>
+            <p class="section-subtitle">
+                TechWave đồng hành cùng hệ sinh thái công nghệ xanh, đẩy nhanh tốc độ triển khai
+                và giúp đội ngũ của bạn làm việc hiệu quả hơn.
+            </p>
+            <div class="info-wrapper">
+                <article class="info-card">
+                    <h3>01. Tầm nhìn</h3>
+                    <p>Trở thành đối tác công nghệ xanh hàng đầu khu vực, kết nối trí tuệ nhân tạo với con người.</p>
+                </article>
+                <article class="info-card">
+                    <h3>02. Năng lực</h3>
+                    <p>Hơn 120 chuyên gia đa lĩnh vực, 15+ dự án cloud - AI quy mô quốc tế.</p>
+                </article>
+                <article class="info-card">
+                    <h3>03. Cam kết</h3>
+                    <p>Minh bạch, an toàn và bền vững trong từng bước hợp tác cùng doanh nghiệp.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        © 2025 TechWave Studio. All rights reserved.
+    </footer>
+
+    <script>
+        const navLinks = document.querySelectorAll('nav a');
+        const header = document.querySelector('header');
+
+        const easeInOutCubic = t =>
+            t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+        const smoothScrollTo = destination => {
+            const start = window.scrollY;
+            const distance = destination - start;
+            const duration = 900;
+            let startTime = null;
+
+            const loop = currentTime => {
+                if (!startTime) startTime = currentTime;
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = easeInOutCubic(progress);
+
+                window.scrollTo({
+                    top: start + distance * eased,
+                    left: 0
+                });
+
+                if (progress < 1) {
+                    requestAnimationFrame(loop);
+                }
+            };
+
+            requestAnimationFrame(loop);
+        };
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', event => {
+                const targetSelector = link.getAttribute('href');
+                const targetEl = document.querySelector(targetSelector);
+                if (!targetEl) return;
+
+                event.preventDefault();
+
+                const isHome = targetSelector === '#home';
+                const headerHeight = header.offsetHeight;
+                const offsetTop = targetEl.getBoundingClientRect().top + window.scrollY;
+                const destination = isHome ? 0 : offsetTop - headerHeight + 8;
+
+                smoothScrollTo(destination);
+            });
+        });
+        if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/service-worker.js')
+    .then(() => console.log('Service Worker Registered'))
+    .catch((error) => console.error('Service Worker Error:', error));
+}
+    </script>
+</body>
+</html>
+
